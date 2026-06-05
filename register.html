@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+<style>
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #b5e2fa 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.box {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 650px; /* Width thodi badhaye taaki side-by-side inputs achhe se fit hon */
+    box-sizing: border-box;
+    box-shadow: 0 30px 70px rgba(3, 4, 94, 0.07), 
+                0 10px 24px rgba(3, 4, 94, 0.03),
+                0 1px 3px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(181, 226, 250, 0.35);
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #03045e;
+    margin: 0 0 24px;
+    letter-spacing: -0.8px;
+}
+
+/* CSS Grid for Horizontal Layout: Fields ko aaju-baju lane ke liye wrapper */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns banaye hain */
+    gap: 16px; /* Fields ke beech ka gap */
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Agar koi field single row mein full width chahiye ho to yahan handle kar sakte hain, 
+   lekin abhi 6 fields hain toh 3 rows mein perfectly 2-2 karke set ho jayengi */
+
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #03045e;
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+.field input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #03045e;
+    outline: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.field input::placeholder {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.field input:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.field input:focus {
+    border-color: #0077b6;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 119, 182, 0.12);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #0077b6 0%, #03045e 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(3, 4, 94, 0.2);
+    letter-spacing: 0.3px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #008cd4 0%, #005685 100%);
+    box-shadow: 0 8px 24px rgba(3, 4, 94, 0.3);
+    transform: translateY(-1.5px);
+}
+
+button:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 3px 10px rgba(3, 4, 94, 0.2);
+}
+
+#result {
+    margin-top: 18px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 20px;
+}
+
+.box::before {
+    content: "Create Account";
+    display: block; 
+    width: max-content;
+    color: #0077b6;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: rgba(0, 119, 182, 0.06);
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 24px;
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+.footer a {
+    color: #0077b6;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+    transition: color 0.2s ease;
+}
+
+.footer a:hover {
+    color: #03045e;
+    text-decoration: underline;
+}
+
+/* Mobile responsive screen adjustments */
+@media (max-width: 500px) {
+    .form-grid {
+        grid-template-columns: 1fr; /* Mobile me wapas single column ho jayega */
+    }
+    .box {
+        padding: 2rem 1.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Registration</h1>
+
+    <div class="form-grid">
+        <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="nameid" placeholder="Enter full name">
+        </div>
+
+        <div class="field">
+            <label>Username</label>
+            <input type="text" id="usernameid" placeholder="Enter username">
+        </div>
+
+        <div class="field">
+            <label>Email</label>
+            <input type="email" id="emailid" placeholder="Enter email">
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <input type="password" id="passwordid" placeholder="Enter password">
+        </div>
+
+        <div class="field">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmid" placeholder="Confirm your password">
+        </div>
+
+        <div class="field">
+            <label>Phone Number (optional)</label>
+            <input type="text" id="phoneid" placeholder="Enter phone number">
+        </div>
+    </div>
+
+    <button type="button" onclick="registerUser()">Register</button>
+
+    <p id="result"></p>
+
+    <p class="footer">
+        Already have an account?
+        <a href="/login">Sign In</a>
+    </p>
+
+</div>
+
+<script>
+
+async function registerUser() {
+
+    let name = document.getElementById("nameid").value;
+    let username = document.getElementById("usernameid").value;
+    let email = document.getElementById("emailid").value;
+    let password = document.getElementById("passwordid").value;
+    let confirm = document.getElementById("confirmid").value;
+    let phone = document.getElementById("phoneid").value;
+
+    let result = document.getElementById("result");
+
+    // validation
+    if(password !== confirm){
+        result.innerText = "Passwords do not match!";
+        return;
+    }
+
+    let response = await fetch("http://127.0.0.1:5000/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name,
+            username,
+            email,
+            password,
+            phone
+        })
+    });
+
+    let data = await response.json();
+
+    if(data.status === "success"){
+        result.innerText = "Registration successful!";
+        result.style.color = "green";
+
+        setTimeout(() => {
+            window.location.href = "/login";
+        }, 1000);
+    }
+    else{
+        result.innerText = "Please Fill all the Fields!";
+        result.style.color = "red";
+    }
+}
+
+</script>
+
+</body>
+</html>

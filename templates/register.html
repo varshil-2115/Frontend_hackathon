@@ -265,6 +265,7 @@ async function registerUser() {
     });
 
     let data = await response.json();
+    console.log(data);
 
     if(data.status === "success"){
         result.innerText = "Registration successful!";
@@ -275,7 +276,7 @@ async function registerUser() {
         }, 1000);
     }
     else{
-        result.innerText = "Please Fill all the Fields!";
+        result.innerText = data.message;
         result.style.color = "red";
     }
 }
